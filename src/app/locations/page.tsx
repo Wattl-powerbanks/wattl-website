@@ -10,7 +10,7 @@ import { chargingVenues, liveVenues } from "@/lib/venues";
 export const metadata: Metadata = {
   title: "Locations",
   description:
-    "Find a Wattl power bank station near you. Live now at the Newtown Hotel, Botany View Hotel and Forest Lodge Hotel in Sydney's Inner West.",
+    "Find a Wattl power bank station near you. Live now at the Newtown Hotel, Botany View Hotel, Young Henrys, Forest Lodge Hotel and Sneaky Possum across Newtown, Forest Lodge and Chippendale.",
 };
 
 export default function LocationsPage() {

@@ -30,6 +30,18 @@ export const liveVenues: Venue[] = [
     suburb: "Forest Lodge",
     mapsUrl: "https://www.google.com/maps/search/?api=1&query=Forest+Lodge+Hotel+117+Arundel+St+Forest+Lodge+NSW",
   },
+  {
+    name: "Young Henrys",
+    address: "435 King St, Newtown NSW 2042",
+    suburb: "Newtown",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Young+Henrys+435+King+St+Newtown+NSW",
+  },
+  {
+    name: "Sneaky Possum",
+    address: "86 Abercrombie St, Chippendale NSW 2008",
+    suburb: "Chippendale",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sneaky+Possum+86+Abercrombie+St+Chippendale+NSW",
+  },
 ];
 
 // Signed-up venues we can't name yet, shown as "charging up" teasers
