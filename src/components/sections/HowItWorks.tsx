@@ -5,14 +5,7 @@ import Image from "next/image";
 import { SquigglyDivider } from "@/components/ui/SquigglyDivider";
 import { FloraIcon, type Flora } from "@/components/ui/FloraIcon";
 
-const steps: {
-  flora: Flora;
-  num: number;
-  title: string;
-  description: string;
-  color: string;
-  photo: { src: string; alt: string; position?: string; frame?: string };
-}[] = [
+const steps: { flora: Flora; num: number; title: string; description: string; color: string }[] = [
   {
     flora: "cockatoo",
     num: 1,
@@ -20,10 +13,6 @@ const steps: {
     description:
       "Look for the yellow Wattl station. Scan the QR code with your phone camera, then tap Apple Pay or Google Pay. No app, no sign-up.",
     color: "#FFC600",
-    photo: {
-      src: "/images/kit/station-at-the-bar.jpg",
-      alt: "Two stacked yellow Wattl charging stations full of power banks on a venue table",
-    },
   },
   {
     flora: "wattle",
@@ -32,10 +21,6 @@ const steps: {
     description:
       "A power bank pops out with Lightning, USB-C and Micro-USB cables built in. Keep it with you while you enjoy your night.",
     color: "#38AAD4",
-    photo: {
-      src: "/images/kit/power-bank-upright.jpg",
-      alt: "Wattl power bank with a native flora design resting on a phone",
-    },
   },
   {
     flora: "kangaroo",
@@ -44,13 +29,6 @@ const steps: {
     description:
       "Done? Pop it back into any Wattl station, here or at the next bar. You only pay for the time you had it.",
     color: "#F4722B",
-    photo: {
-      src: "/images/kit/station-on-its-stand.jpg",
-      alt: "Wattl station on a black floor stand on a leafy Sydney street",
-      position: "object-[50%_70%]",
-      // Portrait on mobile too, so the stand's "Scan, charge, return" stays in view
-      frame: "aspect-[4/5]",
-    },
   },
 ];
 
@@ -70,14 +48,16 @@ export function HowItWorks() {
   return (
     <>
       <section id="how-it-works" className="relative z-10 bg-brand-blue py-16 pb-24 md:py-24 md:pb-32">
-        {/* Waratah decoration */}
-        <div className="pointer-events-none absolute top-12 right-8 hidden md:block md:right-20" aria-hidden="true">
+        {/* Power bank cutout, floating in the right gutter on wide screens, tilted on a 45° angle */}
+        <div className="pointer-events-none absolute top-1/2 right-[3%] hidden -translate-y-1/2 xl:block 2xl:right-[7%]" aria-hidden="true">
           <Image
-            src="/images/decorations/waratah.png"
+            src="/images/kit/power-bank.webp"
             alt=""
-            width={200}
-            height={200}
-            className="h-44 w-44 object-contain"
+            width={1000}
+            height={503}
+            sizes="280px"
+            className="float-gentle h-auto w-[230px] -rotate-45 2xl:w-[280px]"
+            style={{ filter: "drop-shadow(10px 10px 0 rgba(26, 26, 26, 0.45))" }}
           />
         </div>
         <div className="mx-auto max-w-[700px] px-4 md:px-6">
@@ -94,9 +74,44 @@ export function HowItWorks() {
             <p className="mx-auto max-w-xl text-white/80">
               Three steps. No app, no deposit.
             </p>
+            <Image
+              src="/images/kit/station-and-power-bank.webp"
+              alt="Yellow Wattl charging station with a Wattl power bank in front of it"
+              width={765}
+              height={900}
+              sizes="180px"
+              className="float-gentle mx-auto mt-8 h-auto w-[160px] -rotate-6 sm:w-[180px] xl:hidden"
+              style={{ filter: "drop-shadow(8px 8px 0 rgba(26, 26, 26, 0.45))" }}
+            />
           </div>
 
           {/* Vertical timeline */}
+          <div className="relative">
+            {/* Station on its stand, planted on the section's bottom edge with its top level with step 1.
+                Left offset mirrors the power bank's right-[3%] / 2xl:right-[7%]: this column starts 50vw - 326px from the viewport edge (less 7px for the power bank's rotated overhang). */}
+            <div
+              className="pointer-events-none absolute top-0 left-[calc(319px-47vw)] -bottom-32 hidden w-[180px] flex-col xl:flex 2xl:left-[calc(319px-43vw)] 2xl:w-[210px]"
+              style={{ filter: "drop-shadow(10px 0 0 rgba(26, 26, 26, 0.45))" }}
+              aria-hidden="true"
+            >
+              <Image
+                src="/images/kit/station-on-stand.webp"
+                alt=""
+                width={600}
+                height={1428}
+                sizes="210px"
+                className="h-auto w-full"
+              />
+              {/* Repeat a slice of the post so the stand reaches the bottom edge at any height */}
+              <div
+                className="-mt-px flex-1"
+                style={{
+                  backgroundImage: "url(/images/kit/stand-post.png)",
+                  backgroundSize: "100% 4px",
+                  backgroundRepeat: "repeat-y",
+                }}
+              />
+            </div>
           <motion.div
             variants={containerVariants}
             initial="hidden"
@@ -121,20 +136,9 @@ export function HowItWorks() {
                     <h3 className="mb-2 font-heading text-xl text-brand-black">
                       {step.title}
                     </h3>
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                      <p className="flex-1 text-sm leading-relaxed text-brand-black/70" style={{ fontWeight: 600 }}>
-                        {step.description}
-                      </p>
-                      <div className={`relative w-full shrink-0 overflow-hidden rounded-xl border-3 border-brand-black sm:w-[160px] ${step.photo.frame ?? "aspect-[4/3] sm:aspect-[4/5]"}`}>
-                        <Image
-                          src={step.photo.src}
-                          alt={step.photo.alt}
-                          fill
-                          sizes="(min-width: 640px) 160px, 80vw"
-                          className={`object-cover ${step.photo.position ?? ""}`}
-                        />
-                      </div>
-                    </div>
+                    <p className="text-sm leading-relaxed text-brand-black/70" style={{ fontWeight: 600 }}>
+                      {step.description}
+                    </p>
                   </div>
                 </div>
 
@@ -149,6 +153,7 @@ export function HowItWorks() {
               </motion.div>
             ))}
           </motion.div>
+          </div>
         </div>
       </section>
       <div className="relative z-0">

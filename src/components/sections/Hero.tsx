@@ -63,16 +63,16 @@ export function Hero() {
             alt=""
             width={280}
             height={280}
-            className="h-36 w-36 object-contain md:h-80 md:w-80"
+            className="sway-wind h-36 w-36 origin-left object-contain md:h-80 md:w-80"
           />
         </motion.div>
 
-        {/* Cockatoo decoration (bottom-left) */}
+        {/* Cockatoo decoration (bottom-right, branch coming in from the corner) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="pointer-events-none absolute bottom-8 left-6 z-20 md:left-12"
+          className="pointer-events-none absolute -right-8 -bottom-6 z-20 -rotate-12 md:-right-10 md:-bottom-8"
           aria-hidden="true"
         >
           <Image
@@ -80,16 +80,33 @@ export function Hero() {
             alt=""
             width={200}
             height={200}
-            className="h-44 w-44 object-contain md:h-60 md:w-60"
+            className="sway-wind h-48 w-48 origin-bottom-right object-contain [animation-duration:4.6s] md:h-72 md:w-72"
           />
         </motion.div>
 
-        {/* Kangaroo decoration (bottom-right) */}
+        {/* Waratah decoration (top-right, above the cockatoo) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="pointer-events-none absolute top-24 right-4 z-20 md:top-28 md:right-12"
+          aria-hidden="true"
+        >
+          <Image
+            src="/images/decorations/waratah.png"
+            alt=""
+            width={200}
+            height={200}
+            className="sway-wind h-32 w-32 origin-bottom object-contain [animation-delay:-1.5s] [animation-duration:4.2s] md:h-52 md:w-52"
+          />
+        </motion.div>
+
+        {/* Kangaroo decoration (bottom-left, hopping) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.7 }}
-          className="pointer-events-none absolute right-4 bottom-10 z-20 md:right-12"
+          className="pointer-events-none absolute bottom-10 left-4 z-20 md:left-12"
           aria-hidden="true"
         >
           <Image
@@ -97,7 +114,7 @@ export function Hero() {
             alt=""
             width={160}
             height={160}
-            className="h-36 w-36 object-contain md:h-52 md:w-52"
+            className="hop h-36 w-36 origin-bottom object-contain md:h-52 md:w-52"
           />
         </motion.div>
 

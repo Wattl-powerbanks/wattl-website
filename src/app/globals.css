@@ -118,3 +118,62 @@ html {
 .shadow-chunky-orange {
   box-shadow: 5px 5px 0 #F4722B;
 }
+
+/* Gentle bob for floating product cutouts */
+@keyframes floatY {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+.float-gentle {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+/* Hero decorations: gentle sway in the wind (set transform-origin per element) */
+@keyframes sway {
+  0%,
+  100% {
+    rotate: -2deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+
+.sway-wind {
+  animation: sway 5s ease-in-out infinite;
+}
+
+/* Kangaroo: a quick hop, then a rest */
+@keyframes hop {
+  0%,
+  55%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  62% {
+    translate: 0 0;
+    scale: 1.04 0.94;
+  }
+  72% {
+    translate: 0 -26px;
+    scale: 0.97 1.04;
+  }
+  82% {
+    translate: 0 0;
+    scale: 1.04 0.95;
+  }
+  88% {
+    scale: 1 1;
+  }
+}
+
+.hop {
+  animation: hop 2.8s ease-in-out infinite;
+}
