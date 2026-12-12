@@ -1,0 +1,377 @@
+body:has(.finance) > div:has(nav),
+body:has(.finance) > footer {
+  display: none;
+}
+.finance {
+  --blue: var(--color-brand-blue);
+  --yellow: var(--color-brand-yellow);
+  --paper: var(--color-brand-off-white);
+  --ink: var(--color-brand-black);
+  --rule: color-mix(in srgb, var(--blue) 16%, transparent);
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--color-brand-cream);
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 650;
+  & .wrap {
+    max-width: 1240px;
+    margin: auto;
+    padding: 22px 30px 64px;
+  }
+  & .spread,
+  & header,
+  & .line,
+  & .filters,
+  & form,
+  & nav,
+  & .brand,
+  & button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  & .spread,
+  & header,
+  & .line {
+    justify-content: space-between;
+  }
+  & .brand {
+    font: 32px var(--font-lilita-one);
+    color: var(--blue);
+    gap: 6px;
+  }
+  & .brand svg {
+    color: var(--ink);
+    background: var(--yellow);
+    border: 2px solid;
+    border-radius: 11px;
+    padding: 5px;
+    width: 40px;
+    height: 40px;
+  }
+  & .brand span {
+    font: 800 15px var(--font-nunito);
+    border-left: 1px solid var(--rule);
+    padding-left: 12px;
+    margin-left: 7px;
+  }
+  & h1,
+  & h2,
+  & strong {
+    font-family: var(--font-bricolage), sans-serif;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  & h1 {
+    font-size: clamp(32px, 4vw, 46px);
+  }
+  & h2 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+  & p {
+    opacity: 0.78;
+    font-size: 14px;
+    margin: 6px 0;
+  }
+  & button,
+  & summary,
+  & select {
+    cursor: pointer;
+  }
+  & button {
+    display: inline-flex;
+    padding: 10px 14px;
+    gap: 7px;
+    font-weight: 850;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  & button:hover,
+  & button[aria-current],
+  & button.primary,
+  & form button {
+    color: var(--paper);
+    background: var(--blue);
+  }
+  & nav {
+    overflow: auto;
+    border-block: 1px solid var(--rule);
+    margin: 20px 0 26px;
+    padding: 10px 0;
+    gap: 4px;
+  }
+  & .filters,
+  & form,
+  & .tools {
+    flex-wrap: wrap;
+  }
+  & .tools {
+    margin-bottom: 20px;
+  }
+  & label {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  & input:not([type="checkbox"]),
+  & select,
+  & textarea {
+    display: block;
+    max-width: 100%;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    padding: 9px 12px;
+    border-radius: 9px;
+    min-height: 42px;
+    font-size: 15px;
+  }
+  & input[type="checkbox"],
+  & progress {
+    accent-color: var(--blue);
+  }
+  & input[type="checkbox"] {
+    vertical-align: middle;
+    width: 17px;
+    height: 17px;
+  }
+  & .hero,
+  & section {
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 3px 4px var(--ink);
+    background: var(--paper);
+    padding: 22px;
+    margin-bottom: 20px;
+    min-width: 0;
+  }
+  & .hero {
+    background: var(--yellow);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 26px;
+    padding: 30px;
+  }
+  & small {
+    display: block;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.085em;
+    font-weight: 900;
+  }
+  & strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 8px;
+  }
+  & .hero strong {
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1;
+    color: var(--blue);
+  }
+  & progress {
+    display: block;
+    margin: 12px 0;
+    width: 100%;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    height: 22px;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  & progress::-webkit-progress-bar {
+    background: var(--paper);
+  }
+  & progress::-webkit-progress-value {
+    background: var(--blue);
+  }
+  & .notice {
+    white-space: normal;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 18px;
+    background: var(--color-brand-pale-yellow);
+    padding: 10px 16px;
+    border-radius: 12px;
+    opacity: 1;
+  }
+  & .notice.spread {
+    position: sticky;
+    top: 5px;
+    z-index: 5;
+    box-shadow: 0 1px 8px var(--rule);
+  }
+  & .cards,
+  & .fields,
+  & .split,
+  & .agreement,
+  & .refund {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  & .split {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  & .chart svg {
+    width: 100%;
+    height: 240px;
+    margin: 10px 0;
+  }
+  & .chart b,
+  & a {
+    color: var(--blue);
+  }
+  & a {
+    text-decoration: underline;
+  }
+  & .line {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  & .line:last-child {
+    border: 0;
+    color: var(--blue);
+    font-weight: 900;
+  }
+  & .scroll {
+    overflow: auto;
+  }
+  & table {
+    width: 100%;
+    font-size: 14px;
+    white-space: nowrap;
+    text-align: right;
+  }
+  & th,
+  & td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  & th {
+    background: var(--color-brand-cream);
+    font-weight: 900;
+  }
+  & th:first-child,
+  & td:first-child {
+    text-align: left;
+  }
+  & td select {
+    max-width: 190px;
+  }
+  & .fields,
+  & .agreement,
+  & .refund {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+  & .refund strong {
+    font-size: 21px;
+  }
+  & .fields input,
+  & .refund textarea,
+  & .refund input,
+  & .agreement input {
+    width: 100%;
+    margin-top: 6px;
+  }
+  & form {
+    align-items: end;
+    margin: 18px 0;
+  }
+  & fieldset {
+    min-width: 0;
+  }
+  & .signin {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--yellow);
+    padding: 14px;
+  }
+  & .signin section {
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+    padding: 48px 30px;
+    color: var(--blue);
+  }
+  @media (max-width: 850px) {
+    & .wrap {
+      padding: 16px;
+    }
+    & .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    & .cards section {
+      margin: 0;
+      padding: 14px;
+    }
+    & .cards strong {
+      font-size: clamp(20px, 5.8vw, 30px);
+    }
+    & .hero,
+    & .split,
+    & .refund,
+    & .agreement,
+    & .fields {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    & .split {
+      gap: 0;
+    }
+    & .hero,
+    & section {
+      padding: 16px;
+    }
+    & .chart svg {
+      height: 160px;
+    }
+    & .brand {
+      font-size: 25px;
+    }
+    & .brand span {
+      font-size: 13px;
+    }
+    & button {
+      padding: 9px;
+    }
+    & .spread {
+      flex-wrap: wrap;
+    }
+    & small {
+      font-size: 10px;
+    }
+  }
+}
+
+.finance .bars {
+  display: grid;
+  gap: 3px;
+  min-width: 150px;
+}
+.finance .bars div {
+  border-radius: 4px;
+  height: 7px;
+  background: currentColor;
+}
+.finance :is(.key, .bars) > :first-child {
+  color: var(--blue);
+}
+.finance :is(.key, .bars) > :nth-child(2) {
+  color: var(--color-brand-green);
+}
+.finance :is(.key, .bars) > :last-child {
+  color: var(--ink);
+}
+.finance .key {
+  margin-bottom: 10px;
+}
