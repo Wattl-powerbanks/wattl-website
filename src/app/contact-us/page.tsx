@@ -105,10 +105,10 @@ export default function ContactUsPage() {
               </p>
               <p className="mb-2 text-sm text-white/70" style={{ fontWeight: 700 }}>Or call us on:</p>
               <a
-                href="tel:0423234799"
+                href="tel:0452522497"
                 className="font-heading text-2xl font-bold text-brand-yellow transition-colors hover:text-brand-yellow/80"
               >
-                0423 234 799
+                0452 522 497
               </a>
               <p className="mt-4 mb-2 text-sm text-white/70" style={{ fontWeight: 700 }}>Or email us at:</p>
               <a

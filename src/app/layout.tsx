@@ -95,7 +95,7 @@ const jsonLd = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+61423234799",
+    telephone: "+61452522497",
     contactType: "customer service",
     email: "info@wattl.io",
   },
