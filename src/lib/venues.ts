@@ -44,9 +44,35 @@ export const liveVenues: Venue[] = [
   },
 ];
 
-// Signed-up venues we can't name yet, shown as "charging up" teasers
-export const chargingVenues: ChargingVenue[] = [
-  { suburb: "Marrickville", charge: 85 },
-  { suburb: "Marrickville", charge: 60 },
-  { suburb: "Marrickville", charge: 35 },
+export const innerWestVenues: Venue[] = [
+  ...liveVenues,
+  {
+    name: "Mary's Newtown",
+    address: "6 Mary St, Newtown NSW 2042",
+    suburb: "Newtown",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mary%27s+Newtown+6+Mary+St%2C+Newtown+NSW+2042",
+  },
+  {
+    name: "Pickled Monkey",
+    address: "127 Victoria Rd, Marrickville NSW 2204",
+    suburb: "Marrickville",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Pickled+Monkey+127+Victoria+Rd%2C+Marrickville+NSW+2204",
+  },
+];
+
+export const chargingVenue: ChargingVenue = { suburb: "Marrickville", charge: 85 };
+
+export const parramattaVenues: Venue[] = [
+  {
+    name: "Cuban Corner",
+    address: "302 Church St, Parramatta NSW 2150",
+    suburb: "Parramatta",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cuban+Corner+302+Church+St%2C+Parramatta+NSW+2150",
+  },
+  {
+    name: "Barbe-Q Restaurant",
+    address: "306 Church St, Parramatta NSW 2150",
+    suburb: "Parramatta",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Barbe-Q+Restaurant+306+Church+St%2C+Parramatta+NSW+2150",
+  },
 ];

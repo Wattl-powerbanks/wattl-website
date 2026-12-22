@@ -5,12 +5,12 @@ import { SquigglyDivider } from "@/components/ui/SquigglyDivider";
 import { SuggestLocationForm } from "@/components/forms/SuggestLocationForm";
 import { ChargingVenueCard } from "@/components/ui/ChargingVenueCard";
 import { VenueCard } from "@/components/ui/VenueCard";
-import { chargingVenues, liveVenues } from "@/lib/venues";
+import { chargingVenue, innerWestVenues, parramattaVenues } from "@/lib/venues";
 
 export const metadata: Metadata = {
   title: "Locations",
   description:
-    "Find a Wattl power bank station near you. Live now at the Newtown Hotel, Botany View Hotel, Young Henrys, Forest Lodge Hotel and Sneaky Possum across Newtown, Forest Lodge and Chippendale.",
+    "Find Wattl power bank stations across Newtown, Forest Lodge, Chippendale, Marrickville and Parramatta. Rent at one venue and return at another.",
 };
 
 export default function LocationsPage() {
@@ -44,11 +44,13 @@ export default function LocationsPage() {
             needed, just scan the QR on the station.
           </p>
           <div className="grid gap-5 sm:grid-cols-2">
-            {liveVenues.map((venue) => (
+            {innerWestVenues.map((venue) => (
               <VenueCard key={venue.name} venue={venue} />
             ))}
-            {chargingVenues.map((venue, i) => (
-              <ChargingVenueCard key={i} venue={venue} index={i} />
+            <ChargingVenueCard venue={chargingVenue} />
+            <hr className="col-span-full my-3 border-t border-gray-500/25" />
+            {parramattaVenues.map((venue) => (
+              <VenueCard key={venue.name} venue={venue} />
             ))}
           </div>
           <p className="mt-10 text-lg text-brand-black/70" style={{ fontWeight: 700 }}>
