@@ -2,12 +2,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { SquigglyDivider } from "@/components/ui/SquigglyDivider";
 import { VenueCard } from "@/components/ui/VenueCard";
-import { liveVenues } from "@/lib/venues";
+import { innerWestVenues } from "@/lib/venues";
 
 export function LiveVenues() {
   return (
     <>
-      <section className="bg-brand-yellow py-16 md:py-24">
+      <section id="venues" className="bg-brand-yellow py-16 md:py-24">
         <div className="mx-auto max-w-[900px] px-4 text-center md:px-6">
           <h2
             className="mb-4 font-heading text-brand-blue"
@@ -19,11 +19,11 @@ export function LiveVenues() {
             Find us in the Inner West<span className="text-brand-black">.</span>
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-lg text-brand-black/70" style={{ fontWeight: 700 }}>
-            Grab a Wattl at one, drop it back at another. More venues
+            Grab a Wattl at one, drop it back at another. Another spot is
             charging up in Marrickville.
           </p>
-          <div className="mb-10 grid gap-5 sm:grid-cols-2">
-            {liveVenues.map((venue) => (
+          <div className="mb-10 flex flex-wrap justify-center gap-5 [&>a]:w-full sm:[&>a]:w-[calc(50%-0.625rem)]">
+            {innerWestVenues.map((venue) => (
               <VenueCard key={venue.name} venue={venue} />
             ))}
           </div>
